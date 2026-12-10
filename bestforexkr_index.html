@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BestForexKR</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px Arial,sans-serif}
+header,footer{background:#101d35;color:white;padding:24px}main{max-width:1000px;margin:auto;padding:20px}
+.brand{font-size:28px;color:#55d6a5;font-weight:bold}.hero{padding:35px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card,.panel{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 3px 14px #15294a10}
+.card p{line-height:1.5;color:#586477}.btn{display:inline-block;background:#087d62;color:white;padding:11px 15px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;margin:5px 3px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd4df;border-radius:7px}textarea{min-height:90px}
+.review{border-bottom:1px solid #ddd;padding:12px 0}.warning{background:#fff5df;padding:15px;border-radius:9px;line-height:1.5}
+</style></head><body>
+<header><div class="brand">BestForexKR</div><p>Forex | Криптовалюта | Савдо платформалари | Шарҳлар</p></header>
+<main>
+<section class="hero"><h1>Трейдинг дунёси ҳақида маълумотлар</h1><p>Forex ва криптовалюта бозорлари, савдо платформалари ҳамда трейдерлар фикрлари ҳақида мустақил ахборот портали.</p><a class="btn" href="#platforms">Платформаларни кўриш</a><a class="btn" href="#account">Рўйхатдан ўтиш</a></section>
+<h2 id="platforms">Топ-4 савдо платформаси</h2><div class="cards">
+<article class="card"><h3>RoboForex</h3><p>Forex ва CFD савдоси. MetaTrader 4 ва MetaTrader 5 платформалари.</p><a class="btn" href="https://rinfinity.com/a/thth" target="_blank" rel="noopener">Платформага ўтиш</a></article>
+<article class="card"><h3>XM</h3><p>Forex ва CFD савдоси хизматларини таклиф қилувчи брокер.</p><a class="btn" href="https://clicks.pipaffiliates.com/c?c=1182063&l=ru&p=0" target="_blank" rel="noopener">Платформага ўтиш</a></article>
+<article class="card"><h3>Binance</h3><p>Криптовалюта биржаси ва рақамли активлар савдоси.</p><a class="btn" href="https://www.binanceuz.co/referral/earn-together/refer2earn-usdc/claim?hl=ru&ref=GRO_28502_3Z56Z&utm_source=referral_entrance" target="_blank" rel="noopener">Платформага ўтиш</a></article>
+<article class="card"><h3>AMarkets</h3><p>Forex ва CFD савдоси хизматларини таклиф қилувчи брокер.</p><a class="btn" href="https://profit-market.info/transfer-bonus/?g=YHYNKJ" target="_blank" rel="noopener">Платформага ўтиш</a></article>
+</div>
+<section class="panel" id="account"><h2>Фойдаланувчи аккаунти</h2><p id="userInfo">Ҳали аккаунтга кирмагансиз.</p>
+<div id="authForms"><label>Email</label><input id="email" type="email" placeholder="Email манзилингиз"><label>Пароль</label><input id="password" type="password" placeholder="Камида 6 белги">
+<button class="btn" id="signup">Рўйхатдан ўтиш</button><button class="btn" id="login">Кириш</button><button class="btn" id="google">Google орқали кириш</button></div>
+<button class="btn" id="logout" hidden>Аккаунтдан чиқиш</button><p id="status"></p></section>
+<section class="panel" id="reviews"><h2>Фойдаланувчилар шарҳлари</h2><p>Шарҳ қолдириш учун аккаунтга киринг.</p>
+<div id="reviewForm" hidden><label>Платформа</label><select id="broker"><option>RoboForex</option><option>XM</option><option>Binance</option><option>AMarkets</option></select>
+<label>Баҳолаш</label><select id="rating"><option value="5">5 — Аъло</option><option value="4">4 — Яхши</option><option value="3">3 — Ўртача</option><option value="2">2 — Ёмон</option><option value="1">1 — Жуда ёмон</option></select>
+<label>Шарҳ</label><textarea id="comment" placeholder="Фикрингизни ёзинг"></textarea><button class="btn" id="sendReview">Шарҳни юбориш</button></div><div id="reviewList">Шарҳлар юкланмоқда...</div></section>
+<div class="warning"><b>Огоҳлантириш:</b> Forex ва CFD савдоси ҳамда криптовалюта бозори юқори хавфга эга. Пул йўқотиш эҳтимоли бор. Даромад кафолатланмайди. Платформанинг шартлари ва хавфларини мустақил текширинг.</div>
+</main><footer>BestForexKR © 2026 — Мустақил ахборот портали</footer>
+<script>
+const SUPABASE_URL="https://xmzbqbuqpxucbzkytyaf.supabase.co";
+const SUPABASE_KEY="sb_publishable_FJLMiEge7lemKmZq-xxFiw_7L_joKfU";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+let currentUser=null;
+function msg(t,e=false){$("status").textContent=t;$("status").style.color=e?"#b42318":"#087d62"}
+function showUser(u){currentUser=u;$("userInfo").textContent=u?"Кирилган аккаунт: "+u.email:"Ҳали аккаунтга кирмагансиз.";$("authForms").hidden=!!u;$("logout").hidden=!u;$("reviewForm").hidden=!u}
+$("signup").onclick=async()=>{let email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6)return msg("Email ва камида 6 белгили пароль киритинг.",true);let {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)return msg(error.message,true);if(data.session)showUser(data.user);msg("Рўйхатдан ўтиш сўрови қабул қилинди. Email тасдиғи талаб қилиниши мумкин.")};
+$("login").onclick=async()=>{let {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)return msg(error.message,true);showUser(data.user);msg("Аккаунтга кирдингиз.")};
+$("google").onclick=async()=>{let {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg(error.message,true)};
+$("logout").onclick=async()=>{let {error}=await db.auth.signOut();if(error)return msg(error.message,true);showUser(null);msg("Аккаунтдан чиқдингиз.")};
+async function loadReviews(){let {data,error}=await db.from("reviews").select("id,broker,rating,comment,created_at").order("created_at",{ascending:false}).limit(100);let list=$("reviewList");list.replaceChildren();if(error){list.textContent="Шарҳларни юклашда хато: "+error.message;return}if(!data.length){list.textContent="Ҳозирча шарҳлар йўқ.";return}data.forEach(x=>{let d=document.createElement("div");d.className="review";let b=document.createElement("b");b.textContent=x.broker+" — "+"★".repeat(x.rating);let p=document.createElement("p");p.textContent=x.comment;let small=document.createElement("small");small.textContent=new Date(x.created_at).toLocaleString();d.append(b,p,small);list.append(d)})}
+$("sendReview").onclick=async()=>{if(!currentUser)return msg("Аввал аккаунтга киринг.",true);let comment=$("comment").value.trim();if(comment.length<5||comment.length>2000)return msg("Шарҳ 5–2000 белги бўлиши керак.",true);let {error}=await db.from("reviews").insert({user_id:currentUser.id,broker:$("broker").value,rating:Number($("rating").value),comment});if(error)return msg(error.message,true);$("comment").value="";msg("Шарҳ юборилди.");loadReviews()};
+db.auth.onAuthStateChange((_e,s)=>showUser(s?.user||null));
+(async()=>{let {data}=await db.auth.getSession();showUser(data.session?.user||null);await loadReviews()})();
+</script></body></html>
